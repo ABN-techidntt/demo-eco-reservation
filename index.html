@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rihana éco-espace</title>
+<meta name="claude:search" content="Bilingual French and English demo website for a fictional ecological retreat, with online booking. Visitors browse lodges, tents, workshops and walks, pick a date on an availability calendar, and book; a manager view lists and cancels bookings. Illustrated olive-grove landscape in green and yellow. Also: eco-lodge site, reservation system demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201a);--ink:light-dark(#14291d,#edf5e6);--soft:light-dark(#4b5f50,#b3c4b3);--line:light-dark(#cbd8c8,#365043);--panel:light-dark(#fff,#182d24);
+--sky:light-dark(#ffdc73,#173846);--sky2:light-dark(#fff0b8,#2d5a60);--sun:light-dark(#fff8dc,#f3ecc8);--h1:light-dark(#b9cf86,#2b5550);--h2:light-dark(#83aa5c,#23483d);--h3:light-dark(#4c7d42,#1b392e);--h4:light-dark(#24502f,#12291f);
+--leaf:light-dark(#3b6b3a,#3c6b4c);--leafl:light-dark(#6c9950,#578a60);--trunk:light-dark(#5b4634,#4a3c30);--wall:light-dark(#f0b583,#b98260);--wall2:light-dark(#cf8a5b,#855640);--glow:light-dark(#573a2c,#ffd977);
+--green:#1f4a2c;--tint:light-dark(#e7f1d6,#1c3a2a);--red:light-dark(#c81e48,#ff8ca3);--btn:#c81e48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px);max-width:14ch}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(48px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#a51338}.btn:disabled{opacity:.5;cursor:not-allowed}
+.quiet{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:22px;min-height:64px}
+header a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}header a:hover{text-decoration:underline}
+.logo{font:700 24px "Familjen Grotesk",sans-serif;margin-right:auto}
+.lang{display:flex;border:1px solid #ffffff80;border-radius:10px;overflow:hidden;flex:none}
+.lang button{min-width:46px;min-height:44px;border:0;background:none;color:#fff;font-weight:600}.lang [aria-pressed=true]{background:#fff;color:var(--green)}
+.hero{position:relative;min-height:min(720px,88vh);background:linear-gradient(var(--sky),var(--sky2) 70%);padding:clamp(36px,5vw,68px) max(5vw,16px) 360px;overflow:hidden}
+.hero .in{position:relative;z-index:1}.hero p{font-size:18px;margin:16px 0 24px;max-width:44ch}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:min(100%,560px)}
+.head{display:grid;gap:10px;margin-bottom:30px}.head p{color:var(--soft)}
+.offers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 24px}
+.offers article{grid-column:span 2;display:flex;flex-direction:column;gap:8px}.offers article:nth-child(-n+2){grid-column:span 3}
+.offers svg{width:100%;height:210px;border-radius:14px;display:block}.offers article:nth-child(-n+2) svg{height:270px}
+.offers p{color:var(--soft);flex:1}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.price b{font-size:22px}
+.book{background:var(--tint)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pick button,.slots button{min-height:46px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:500}
+.pick [aria-pressed=true],.slots [aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.slots button:disabled{opacity:.5;cursor:not-allowed}
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px;text-align:center}
+.cal span{font-size:14px;color:var(--soft)}
+.cal button{border:1px solid var(--line);border-radius:9px;background:none;min-height:58px;padding:2px;font-weight:600;line-height:1.2}
+.cal small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.cal button:hover:enabled{border-color:var(--red)}.cal button:disabled{border-color:transparent;color:var(--soft);opacity:.6;font-weight:400;cursor:not-allowed}
+.cal .on{background:var(--green);border-color:var(--green);color:#fff}.cal .on small{color:#fff}
+.hint{font-size:14px;color:var(--soft);margin-top:12px}
+form{display:grid;gap:15px}label{display:grid;gap:5px;font-weight:600}
+input,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--soft);border-radius:9px;background:var(--bg);font-size:16px;font-weight:400}
+[aria-invalid=true]{border:2px solid var(--red)}.err{color:var(--red);font-size:14px;font-weight:500}.err:empty{display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.step{display:flex;align-items:center;gap:12px}.step button{width:46px;height:46px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:22px}.step output{min-width:2ch;text-align:center;font-size:20px;font-weight:600}.step button:disabled{opacity:.4}
+.slots{display:flex;gap:8px;flex-wrap:wrap}.sum{border-top:1px solid var(--line);padding-top:14px}.sum strong{font:700 32px "Familjen Grotesk",sans-serif}
+.ticket{display:grid;gap:14px}.ref{font:700 38px "Familjen Grotesk",sans-serif;color:var(--red)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}dt{color:var(--soft)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.care{background:var(--green);color:#fff}.care .in,.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.care h2{grid-column:1/-1}.care h3{margin-bottom:8px}
+footer{background:#14301d;color:#fff;padding:30px max(5vw,16px)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+.off td:not(:last-child){text-decoration:line-through;opacity:.65}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:var(--tint);border-radius:16px;padding:22px;margin-bottom:24px}.nums b{display:block;font:700 clamp(24px,4vw,40px)/1.1 "Familjen Grotesk",sans-serif}
+[hidden]{display:none!important}
+@media(max-width:860px){.offers article,.offers article:nth-child(n){grid-column:span 6}.desk{grid-template-columns:minmax(0,1fr)}header nav.row{display:none}.care .in,.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{padding-bottom:300px}.hero svg{height:420px}.panel{padding:14px}.cal{gap:3px}.cal button{min-height:52px}
+thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}td::before{content:attr(data-l);color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="#accueil">Rihana</a>
+<nav class="row" style="gap:22px"><a href="#experiences" data-t="Experiences">Expériences</a><a href="#engagements" data-t="Commitments">Engagements</a><a href="#infos" data-t="Practical info">Infos pratiques</a></nav>
+<a href="#reserver" data-t="Book">Réserver</a>
+<div class="lang" role="group" aria-label="Langue / Language"><button id="fr" lang="fr" aria-label="Français">FR</button><button id="en" lang="en" aria-label="English">EN</button></div>
+</div></header>
+
+<main id="site">
+<section class="hero" id="accueil">
+<svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="1050" cy="150" r="74" fill="var(--sun)"/>
+<path d="M0 300Q220 190 430 270T860 220T1440 260V560H0Z" fill="var(--h1)"/>
+<path d="M0 360Q260 260 560 340T1090 290T1440 340V560H0Z" fill="var(--h2)"/>
+<path d="M0 430Q340 330 720 400T1440 390V560H0Z" fill="var(--h3)"/>
+<g id="rows"></g>
+<path d="M600 470q160 18 390 0v20H600z" fill="var(--h4)" opacity=".5"/>
+<path d="M620 474V400Q628 292 725 292T830 400V474Z" fill="var(--wall)"/><path d="M752 295Q830 312 830 400V474H775Q800 370 752 295Z" fill="var(--wall2)"/>
+<path d="M695 474V412Q695 382 723 382T751 412V474Z" fill="var(--glow)"/><circle cx="661" cy="402" r="12" fill="var(--glow)"/>
+<path d="M838 474V422Q846 348 912 348T982 422V474Z" fill="var(--wall)"/><path d="M930 350Q982 364 982 422V474H942Q964 402 930 350Z" fill="var(--wall2)"/><path d="M888 474V430Q888 408 908 408T928 430V474Z" fill="var(--glow)"/>
+<g id="trees"></g>
+<path d="M0 520Q360 455 760 490T1440 470V560H0Z" fill="var(--h4)"/>
+<path d="M690 560Q740 525 716 484L742 484Q790 525 800 560Z" fill="var(--wall)"/>
+</svg>
+<div class="in"><h1 data-t="Sleep among the olive trees, live with the seasons">Dormir parmi les oliviers, vivre au rythme des saisons</h1>
+<p data-t="Earth lodges, tents, workshops and walks in an ecological retreat. Check availability and book online.">Lodges en terre, tentes, ateliers et balades dans un espace écologique. Consultez les disponibilités et réservez en ligne.</p>
+<a class="btn" href="#reserver" data-t="See availability">Voir les disponibilités</a></div>
+</section>
+
+<section class="band" id="experiences"><div class="in"><div class="head"><h2 data-t="Stay the night or come for the day">Restez la nuit ou venez pour la journée</h2></div><div class="offers" id="offers"></div></div></section>
+
+<section class="band book" id="reserver"><div class="in">
+<div class="head"><h2 data-t="Book your visit">Réservez votre visite</h2></div>
+<div class="pick" id="pick" role="group" aria-label="Expérience / Experience"></div>
+<div class="desk">
+<div class="panel"><div class="row"><button class="quiet" id="prev">←</button><h3 id="month" aria-live="polite"></h3><button class="quiet" id="next">→</button></div><div class="cal" id="cal"></div><p class="hint" id="calhint"></p></div>
+<div class="panel">
+<form id="form" novalidate>
+<h3 id="when"></h3>
+<div id="slotbox"><div class="slots" id="slots" role="group"></div></div>
+<div class="two"><div id="nightbox"><b data-t="Nights">Nuits</b><div class="step"><button type="button" id="n-" aria-label="−1">−</button><output id="nv"></output><button type="button" id="n+" aria-label="+1">+</button></div></div>
+<div><b data-t="Guests">Personnes</b><div class="step"><button type="button" id="g-" aria-label="−1">−</button><output id="gv"></output><button type="button" id="g+" aria-label="+1">+</button></div></div></div>
+<label for="name"><span data-t="Full name">Nom et prénom</span><input id="name" autocomplete="name"><span class="err" id="e-name"></span></label>
+<div class="two"><label for="email"><span data-t="Email">E-mail</span><input id="email" type="email" autocomplete="email"><span class="err" id="e-email"></span></label>
+<label for="phone"><span data-t="Phone (optional)">Téléphone (facultatif)</span><input id="phone" type="tel" autocomplete="tel"></label></div>
+<label for="note"><span data-t="Message (optional)">Message (facultatif)</span><textarea id="note" rows="2"></textarea></label>
+<div class="sum row"><div><span id="detail"></span><br><strong id="total"></strong></div><button class="btn" id="send" data-t="Confirm booking">Confirmer la réservation</button></div>
+<span class="err" id="e-form" role="alert"></span>
+</form>
+<div class="ticket" id="ticket" tabindex="-1" hidden></div>
+</div></div></div></section>
+
+<section class="band care" id="engagements"><div class="in"><h2 data-t="A place that looks after its land">Un lieu qui prend soin de sa terre</h2>
+<div><h3 data-t="Built with earth">Construire en terre</h3><p data-t="Thick earth walls keep the lodges cool in summer and mild in winter.">Des murs épais en terre gardent les lodges frais en été et doux en hiver.</p></div>
+<div><h3 data-t="Water, used twice">L’eau, deux fois utile</h3><p data-t="Rainwater is stored, and filtered washing water goes to the trees.">L’eau de pluie est stockée et l’eau de lavage filtrée arrose les arbres.</p></div>
+<div><h3 data-t="From garden to table">Du potager à la table</h3><p data-t="The menu follows the harvest, and kitchen scraps return to the soil as compost.">Le menu suit la récolte et les restes retournent au sol en compost.</p></div></div></section>
+
+<section class="band" id="infos"><div class="in"><div class="head"><h2 data-t="Before you come">Avant de venir</h2></div><div class="info">
+<div><h3 data-t="Arrival and departure">Arrivée et départ</h3><p data-t="Check in from 3 pm and check out by 11 am.">Arrivée à partir de 15 h, départ avant 11 h.</p></div>
+<div><h3 data-t="Opening days">Jours d’ouverture</h3><p data-t="Workshops, walks and lunches run Tuesday to Sunday. Stays are open every day.">Ateliers, balades et repas du mardi au dimanche. Hébergement tous les jours.</p></div>
+<div><h3 data-t="What to bring">À prévoir</h3><p data-t="Closed shoes, a water bottle, and a warm layer for the evening.">Des chaussures fermées, une gourde et un vêtement chaud pour le soir.</p></div></div></div></section>
+</main>
+
+<main class="band" id="admin" hidden><div class="in"><div class="head"><h2 data-t="Manage bookings">Gestion des réservations</h2><p data-t="Demo of the manager’s side. Cancelling a booking frees its places in the calendar at once. References starting with RH-EX are samples.">Démonstration du côté gestionnaire. Annuler une réservation libère aussitôt les places dans le calendrier. Les références commençant par RH-EX sont des exemples.</p></div>
+<div class="nums" id="nums"></div>
+<label for="q" style="max-width:380px;margin-bottom:16px"><span data-t="Search by name or reference">Rechercher un nom ou une référence</span><input id="q" type="search"></label>
+<span class="err" id="e-admin" role="alert"></span>
+<table><thead id="th"></thead><tbody id="tb"></tbody></table></div></main>
+
+<footer><div class="in row"><p data-t="Demonstration site: Rihana is a fictional place, with sample prices and availability. Bookings stay in your browser; no email or payment is sent.">Site de démonstration : Rihana est un lieu fictif, avec des tarifs et disponibilités d’exemple. Les réservations restent dans votre navigateur ; aucun e-mail ni paiement n’est envoyé.</p><a href="#gestion" data-t="Manager view">Espace gestionnaire</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const O=[
+{id:'lodge',stay:1,cap:4,max:4,price:220,fr:['Lodge en terre','Une coupole pour quatre, avec terrasse sur l’oliveraie. Petit-déjeuner compris.'],en:['Earth lodge','A domed room for four, with a terrace over the olive grove. Breakfast included.']},
+{id:'tent',stay:1,cap:6,max:2,price:90,fr:['Tente sous les oliviers','Une grande toile pour deux, de vrais lits et le ciel pour plafond.'],en:['Tent under the olives','A roomy canvas tent for two, with real beds and a sky full of stars.']},
+{id:'garden',cap:12,price:45,slots:['09:30','14:30'],fr:['Atelier permaculture','Trois heures les mains dans la terre : sol vivant, semis et compost.'],en:['Permaculture workshop','Three hours with your hands in the soil: living earth, sowing and compost.']},
+{id:'walk',cap:15,price:25,slots:['08:00','16:30'],fr:['Balade botanique','Deux heures de marche facile pour reconnaître les plantes sauvages.'],en:['Botanical walk','An easy two-hour walk to get to know the wild plants.']},
+{id:'lunch',cap:20,price:55,slots:['12:30'],fr:['Table du potager','Un déjeuner de saison à partager, cuisiné avec la récolte du matin.'],en:['Garden table','A seasonal lunch to share, cooked with the morning’s harvest.']}];
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="14" cy="2" rx="52" ry="7" fill="var(--h4)" opacity=".45"/><path d="M-7 2Q2-22-10-46L0-42 12-52Q4-24 11 2Z" fill="var(--trunk)"/><path d="M-52-58Q-62-84-34-92Q-22-122 8-112Q40-118 46-88Q66-70 44-52Q20-38 0-48Q-32-36-52-58Z" fill="var(--leaf)"/><path d="M-46-68Q-46-86-26-88Q-14-112 10-104Q2-86-14-82Q-26-64-46-68Z" fill="var(--leafl)"/></g>`;
+$('trees').innerHTML=[[70,500,1.5],[250,476,1.1],[420,470,.95],[545,484,1.15],[1060,480,1.1],[1210,484,1.4],[1385,490,1.7]].map(a=>tree(...a)).join('');
+$('rows').innerHTML=[...Array(16)].map((_,i)=>tree(40+i*94,396-Math.sin(i/2.4)*14,.34)).join('');
+const land='<rect width="400" height="240" fill="var(--sky)"/><circle cx="320" cy="58" r="26" fill="var(--sun)"/><path d="M0 140Q110 90 220 130T400 110V240H0Z" fill="var(--h1)"/><path d="M0 180Q150 140 400 170V240H0Z" fill="var(--h3)"/>';
+const pot=(x)=>`<path d="M${x} 196q-3-30 0-46" stroke="var(--leafl)" stroke-width="5" fill="none"/><path d="M${x} 172q-26-2-28-24q26 0 28 24M${x} 160q24-4 25-26q-25 3-25 26" fill="var(--leafl)"/>`;
+const P={
+lodge:land+'<path d="M120 208V150Q126 72 200 72T282 150V208Z" fill="var(--wall)"/><path d="M222 75Q282 90 282 150V208H244Q262 130 222 75Z" fill="var(--wall2)"/><path d="M178 208V160Q178 136 200 136T222 160V208Z" fill="var(--glow)"/>'+tree(64,212,1)+tree(348,214,1.05),
+tent:land+tree(300,202,1.5)+'<path d="M80 212L172 96L262 212Z" fill="var(--sun)"/><path d="M172 96L262 212H212Z" fill="var(--wall)"/><path d="M148 212Q170 165 172 122Q178 170 198 212Z" fill="var(--glow)"/>',
+garden:land+'<path d="M0 196H400V240H0Z" fill="var(--trunk)"/>'+[50,120,190,260,330].map(pot).join('')+'<path d="M0 214H400" stroke="var(--wall2)" stroke-width="4"/>',
+walk:land+'<path d="M150 240Q250 200 190 176Q150 160 214 146L222 146Q180 162 226 176Q300 204 236 240Z" fill="var(--wall)"/>'+tree(84,206,1.15)+tree(320,198,.95),
+lunch:land+tree(330,190,1.3)+'<path d="M50 156H300L316 176H34Z" fill="var(--wall)"/><path d="M34 176H316V184H34Z" fill="var(--wall2)"/><path d="M62 184H74V230H62ZM276 184H288V230H276Z" fill="var(--trunk)"/><ellipse cx="110" cy="163" rx="26" ry="6" fill="var(--sun)"/><ellipse cx="236" cy="163" rx="26" ry="6" fill="var(--sun)"/><path d="M160 160Q152 134 173 134T186 160Z" fill="var(--btn)"/><path d="M173 134q-14-22 0-32q14 12 0 32" fill="var(--leafl)"/>'};
+const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,day=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return key(d)},today=()=>key(new Date());
+const K='rihana-demo-bookings';let B=null;
+try{B=JSON.parse(localStorage.getItem(K))}catch{}
+if(!Array.isArray(B))B=[['RH-EX001','lodge',4,'',2,3,'Exemple A'],['RH-EX002','garden',9,'09:30',4,1,'Exemple B'],['RH-EX003','tent',12,'',2,2,'Exemple C']].map(([ref,o,d,slot,guests,nights,name])=>{let date=add(today(),d);if(!slot==0&&day(date).getDay()==1)date=add(date,1);const f=O.find(x=>x.id==o);return{ref,o,date,slot,guests,nights,name,email:'',total:f.price*(f.stay?nights:guests)}});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(B))}catch{}};
+let S={lang:(navigator.language||'fr').startsWith('en')?'en':'fr',o:'lodge',date:'',slot:'',guests:2,nights:2,m:0,done:''};
+try{S.lang=localStorage.getItem('rihana-demo-lang')||S.lang}catch{}
+const T=(f,e)=>S.lang=='fr'?f:e,off=()=>O.find(x=>x.id==S.o),loc=()=>T('fr-FR','en-GB'),fmt=(k,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>day(k).toLocaleDateString(loc(),o),money=n=>n.toLocaleString(loc())+T(' DT',' TND');
+const cap=s=>s[0].toUpperCase()+s.slice(1),pl=(n,a,b)=>n+' '+(n>1?b:a),ppl=n=>pl(n,T('personne','guest'),T('personnes','guests')),nts=n=>pl(n,T('nuit','night'),T('nuits','nights'));
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;h^=h>>>13;return(h*2654435761>>>0)/2**32};
+// Places left: capacity, minus simulated occupancy, minus this browser's active bookings.
+const left=(f,k,slot)=>{if(k<today()||(!f.stay&&day(k).getDay()==1))return 0;
+ if(!f.stay&&k==today()&&slot<=pad(new Date().getHours())+':'+pad(new Date().getMinutes()))return 0;
+ const used=B.filter(b=>!b.off&&b.o==f.id&&(f.stay?b.date<=k&&k<add(b.date,b.nights):b.date==k&&b.slot==slot)).reduce((a,b)=>a+(f.stay?1:b.guests),0);
+ return Math.max(0,f.cap-Math.floor(hash(f.id+k+slot)*(f.cap*1.12))-used)};
+const free=(f,k)=>f.stay?left(f,k,''):f.slots.reduce((a,s)=>a+left(f,k,s),0);
+const stayOk=(f,k,n)=>{for(let i=0;i<n;i++)if(!left(f,add(k,i),''))return false;return true};
+const fix=()=>{const f=off();if(S.date&&!free(f,S.date))S.date='';
+ if(!S.date)for(let i=7;i<90;i++){const k=add(today(),i);if(free(f,k)){S.date=k;const a=new Date(),d=day(k);S.m=(d.getFullYear()-a.getFullYear())*12+d.getMonth()-a.getMonth();break}}
+ if(f.stay)S.slot='';else if(!f.slots.includes(S.slot)||!left(f,S.date,S.slot))S.slot=f.slots.find(s=>left(f,S.date,s))||'';
+ S.guests=Math.max(1,Math.min(S.guests,gmax()))};
+const gmax=()=>{const f=off();return f.stay?f.max:Math.min(8,left(f,S.date,S.slot))};
+const total=()=>off().price*(off().stay?S.nights:S.guests);
+const statics=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent,e.dataset.t]);
+const words=()=>{document.documentElement.lang=S.lang;for(const[e,f,n]of statics)e.textContent=T(f,n);
+ for(const l of['fr','en'])$(l).setAttribute('aria-pressed',S.lang==l);
+ $('prev').setAttribute('aria-label',T('Mois précédent','Previous month'));$('next').setAttribute('aria-label',T('Mois suivant','Next month'));
+ $('offers').innerHTML=O.map(f=>`<article><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P[f.id]}</svg><h3>${f[S.lang][0]}</h3><p>${f[S.lang][1]}</p><div class="row"><span class="price"><b>${money(f.price)}</b> ${f.stay?T('par nuit','per night'):T('par personne','per person')}</span><button class="quiet" data-o="${f.id}" aria-label="${T('Réserver','Book')} ${f[S.lang][0]}">${T('Réserver','Book')}</button></div></article>`).join('')};
+const draw=()=>{fix();const f=off(),now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+S.m,1),n=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ $('pick').innerHTML=O.map(x=>`<button data-o="${x.id}" aria-pressed="${x.id==S.o}">${x[S.lang][0]}</button>`).join('');
+ $('month').textContent=cap(first.toLocaleDateString(loc(),{month:'long',year:'numeric'}));$('prev').disabled=S.m<1;$('next').disabled=S.m>10;
+ let h=[...Array(7)].map((_,i)=>`<span>${new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'})}</span>`).join('')+'<i></i>'.repeat((first.getDay()+6)%7);
+ for(let i=1;i<=n;i++){const k=key(new Date(first.getFullYear(),first.getMonth(),i)),l=free(f,k);h+=`<button data-d="${k}" ${l?'':'disabled'} class="${k==S.date?'on':''}" aria-pressed="${k==S.date}" aria-label="${fmt(k)}, ${l} ${T('disponibles','available')}">${i}<small>${l||'–'}</small></button>`}
+ $('cal').innerHTML=h;$('calhint').textContent=f.stay?T('Sous chaque date : hébergements encore libres.','Below each date: units still free.'):T('Sous chaque date : places restantes, tous horaires confondus.','Below each date: places left across all times.');
+ $('when').textContent=S.date?cap(fmt(S.date)):T('Choisissez une date','Choose a date');
+ $('slotbox').hidden=!!f.stay;$('nightbox').hidden=!f.stay;
+ $('slots').innerHTML=f.stay?'':f.slots.map(s=>{const l=left(f,S.date,s);return`<button type="button" data-s="${s}" aria-pressed="${s==S.slot}" ${l?'':'disabled'}>${s} · ${l?l+' '+T('pl.','left'):T('complet','full')}</button>`}).join('');
+ $('nv').textContent=S.nights;$('gv').textContent=S.guests;$('n-').disabled=S.nights<2;$('n+').disabled=S.nights>13;$('g-').disabled=S.guests<2;$('g+').disabled=S.guests>=gmax();
+ $('detail').textContent=f[S.lang][0]+', '+(f.stay?nts(S.nights):ppl(S.guests));$('total').textContent=money(total());
+ const ok=S.date&&(!f.stay||stayOk(f,S.date,S.nights));$('send').disabled=!ok;
+ $('e-form').textContent=ok?'':T('Une des nuits choisies est complète. Changez la date ou réduisez le séjour.','One of these nights is full. Change the date or shorten your stay.');
+ const b=B.find(x=>x.ref==S.done);$('form').hidden=!!b;$('ticket').hidden=!b;
+ if(b){const x=O.find(y=>y.id==b.o);$('ticket').innerHTML=`<h3>${T('Réservation enregistrée','Booking saved')}</h3><div class="ref">${esc(b.ref)}</div><dl><dt>${T('Nom','Name')}</dt><dd>${esc(b.name)}</dd><dt>${T('Expérience','Experience')}</dt><dd>${x[S.lang][0]}</dd><dt>${x.stay?T('Arrivée','Arrival'):'Date'}</dt><dd>${fmt(b.date)}${b.slot?', '+esc(b.slot):''}</dd>${x.stay?`<dt>${T('Départ','Departure')}</dt><dd>${fmt(add(b.date,b.nights))}</dd>`:''}<dt>${T('Personnes','Guests')}</dt><dd>${+b.guests}</dd><dt>Total</dt><dd>${money(b.total)}</dd></dl><p class="hint">${T('Démonstration : aucun e-mail n’est envoyé. La réservation apparaît dans l’espace gestionnaire.','Demo: no email is sent. The booking appears in the manager view.')}</p><div class="row"><button class="btn" id="again">${T('Nouvelle réservation','New booking')}</button><a href="#gestion">${T('Voir côté gestionnaire','See the manager view')}</a></div>`}
+ admin()};
+const admin=()=>{const H=[T('Référence','Reference'),T('Client','Guest'),T('Expérience','Experience'),'Date',T('Personnes','Guests'),'Total','Action'],A=B.filter(b=>!b.off),q=$('q').value.trim().toLowerCase();
+ $('nums').innerHTML=[[A.length,T('réservations actives','active bookings')],[A.reduce((a,b)=>a+b.guests,0),T('personnes attendues','guests expected')],[money(A.reduce((a,b)=>a+b.total,0)),T('montant réservé','booked value')]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+ $('th').innerHTML='<tr>'+H.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ const R=B.filter(b=>(b.ref+' '+b.name).toLowerCase().includes(q)).sort((a,b)=>a.date<b.date?-1:1);
+ $('tb').innerHTML=R.map(b=>{const x=O.find(y=>y.id==b.o),c=[esc(b.ref),`<span>${esc(b.name)}${b.email?'<br>'+esc(b.email):''}${b.phone?'<br>'+esc(b.phone):''}${b.note?'<br><i>'+esc(b.note)+'</i>':''}</span>`,x[S.lang][0],`<span>${fmt(b.date,{day:'numeric',month:'short',year:'numeric'})}${x.stay?', '+nts(b.nights):', '+esc(b.slot)}</span>`,+b.guests,money(b.total),`<button class="quiet" data-r="${esc(b.ref)}">${b.off?T('Rétablir','Restore'):T('Annuler','Cancel')}</button>`];return`<tr class="${b.off?'off':''}">${c.map((v,i)=>`<td data-l="${H[i]}">${v}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="7">${T('Aucune réservation trouvée.','No bookings found.')}</td></tr>`};
+const choose=o=>{S.o=o;S.date='';S.done='';draw()};
+const F=['name','email','phone','note'],check=()=>{const e={name:$('name').value.trim()?'':T('Indiquez votre nom.','Enter your name.'),email:/^\S+@\S+\.\S+$/.test($('email').value.trim())?'':T('Indiquez un e-mail valide.','Enter a valid email.')};for(const i in e){$('e-'+i).textContent=e[i];$(i).setAttribute('aria-invalid',!!e[i])}return Object.keys(e).find(i=>e[i])};
+const clear=()=>['name','email'].forEach(i=>{$('e-'+i).textContent='';$(i).removeAttribute('aria-invalid')});
+$('form').addEventListener('submit',e=>{e.preventDefault();const bad=check();if(bad)return $(bad).focus();const f=off();if(f.stay?!stayOk(f,S.date,S.nights):left(f,S.date,S.slot)<S.guests)return draw();
+ const b={ref:'RH-'+Math.random().toString(36).slice(2,7).toUpperCase(),o:S.o,date:S.date,slot:S.slot,guests:S.guests,nights:f.stay?S.nights:1,total:total()};for(const i of F){b[i]=$(i).value.trim();$(i).value=''}
+ B.push(b);save();S.done=b.ref;draw();$('ticket').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o){choose(d.o);if(b.closest('#offers'))$('reserver').scrollIntoView();else document.querySelector(`#pick [data-o="${d.o}"]`).focus()}
+ else if(d.d){S.date=d.d;S.done='';draw();document.querySelector(`[data-d="${d.d}"]`).focus()}
+ else if(d.s){S.slot=d.s;draw();document.querySelector(`[data-s="${d.s}"]`).focus()}
+ else if(d.r){const x=B.find(y=>y.ref==d.r),f=O.find(y=>y.id==x.o),ok=!x.off||(f.stay?stayOk(f,x.date,x.nights):left(f,x.date,x.slot)>=x.guests);$('e-admin').textContent=ok?'':T('Impossible de rétablir : les places ne sont plus libres.','Cannot restore: those places are no longer free.');if(ok){x.off=!x.off;save();draw()}}
+ else if(b.id=='again'){S.done='';S.date='';draw()}
+ else if(b.id=='prev'||b.id=='next'){S.m+=b.id=='next'?1:-1;draw()}
+ else if(/^[ng][+-]$/.test(b.id)){S[b.id[0]=='n'?'nights':'guests']+=b.id[1]=='+'?1:-1;draw()}
+ else if(b.id=='fr'||b.id=='en'){S.lang=b.id;try{localStorage.setItem('rihana-demo-lang',b.id)}catch{}clear();$('e-admin').textContent='';words();draw()}});
+$('q').addEventListener('input',admin);
+const route=()=>{const a=location.hash=='#gestion',was=$('site').hidden;$('admin').hidden=!a;$('site').hidden=a;if(a)scrollTo(0,0);else if(was)document.querySelector(location.hash||'#accueil')?.scrollIntoView()};
+addEventListener('hashchange',route);
+const start=d=>{if(d&&d.S){S={...S,...d.S};for(const i of F)$(i).value=d.v?.[i]||''}words();draw();route()};
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,v:Object.fromEntries(F.map(i=>[i,$(i).value]))}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
