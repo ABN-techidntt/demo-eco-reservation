@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dar Ezzhar El Maâmoura</title>
+<meta name="claude:search" content="Bilingual French and English demo website for a fictional guest house in El Maâmoura, Cap Bon, Tunisia, with online booking. Visitors browse rooms, pottery, harissa and orange blossom workshops, check an availability calendar and book; a manager view lists bookings. White house by the sea, cobalt and yellow tiles.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Mulish:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1730);--ink:light-dark(#10204a,#eef3ff);--soft:light-dark(#4d5a7d,#b3c0de);--line:light-dark(#c9d3ea,#34497a);--panel:light-dark(#fff,#14244a);
+--sky:light-dark(#bfe6f2,#14305c);--sun:light-dark(#fff3c4,#f6eccb);--sea:light-dark(#2f9fc0,#1b5b85);--sea2:light-dark(#1b7ea6,#134466);--sand:light-dark(#f3dca6,#8b7a58);--sand2:light-dark(#e2c17c,#6d5e42);
+--white:light-dark(#fff,#cfdaf0);--shade:light-dark(#d3dff0,#8fa3cb);--door:light-dark(#1746a2,#234f9f);--glow:light-dark(#0f2f73,#ffd35c);--leaf:light-dark(#3d8050,#33694a);--clay:light-dark(#c96f43,#a55c3a);--clay2:light-dark(#a35430,#7f4429);
+--blue:#1746a2;--yellow:#f7c331;--tint:light-dark(#fdeeb9,#13294f);--red:light-dark(#c4261d,#ff9a8f);--btn:#c4261d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px);max-width:14ch}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(48px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#9f1d16}.btn:disabled{opacity:.5;cursor:not-allowed}
+.quiet{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:22px;min-height:64px}
+header a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}header a:hover{text-decoration:underline}
+.logo{font:700 24px "El Messiri",sans-serif;margin-right:auto}
+.lang{display:flex;border:1px solid #ffffff80;border-radius:10px;overflow:hidden;flex:none}
+.lang button{min-width:46px;min-height:44px;border:0;background:none;color:#fff;font-weight:600}.lang [aria-pressed=true]{background:#fff;color:var(--blue)}
+.hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(680px,86vh)}
+.hero div{padding:clamp(36px,5vw,72px) clamp(16px,4vw,56px) clamp(36px,5vw,72px) max(5vw,16px);align-self:center}
+.hero p{font-size:18px;margin:16px 0 26px;max-width:44ch}.hero .btn{background:var(--yellow);color:#10204a}.hero .btn:hover{background:#ffd75f}
+.hero svg{width:100%;height:100%;display:block}
+.tiles{display:block;width:100%;height:56px}
+.head{display:grid;gap:10px;margin-bottom:30px}.head p{color:var(--soft)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.offers article{display:flex;flex-direction:column;gap:8px}
+.offers svg{width:100%;height:230px;border-radius:120px 120px 12px 12px;display:block}
+.offers p{color:var(--soft);flex:1}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.price b{font-size:22px}
+.book{background:var(--tint)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pick button,.slots button{min-height:46px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:500}
+.pick [aria-pressed=true],.slots [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.slots button:disabled{opacity:.5;cursor:not-allowed}
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px;text-align:center}
+.cal span{font-size:14px;color:var(--soft)}
+.cal button{border:1px solid var(--line);border-radius:9px;background:none;min-height:58px;padding:2px;font-weight:600;line-height:1.2}
+.cal small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.cal button:hover:enabled{border-color:var(--red)}.cal button:disabled{border-color:transparent;color:var(--soft);opacity:.6;font-weight:400;cursor:not-allowed}
+.cal .on{background:var(--blue);border-color:var(--blue);color:#fff}.cal .on small{color:#fff}
+.hint{font-size:14px;color:var(--soft);margin-top:12px}
+form{display:grid;gap:15px}label{display:grid;gap:5px;font-weight:600}
+input,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--soft);border-radius:9px;background:var(--bg);font-size:16px;font-weight:400}
+[aria-invalid=true]{border:2px solid var(--red)}.err{color:var(--red);font-size:14px;font-weight:500}.err:empty{display:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.step{display:flex;align-items:center;gap:12px}.step button{width:46px;height:46px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:22px}.step output{min-width:2ch;text-align:center;font-size:20px;font-weight:600}.step button:disabled{opacity:.4}
+.slots{display:flex;gap:8px;flex-wrap:wrap}.sum{border-top:1px solid var(--line);padding-top:14px}.sum strong{font:700 32px "El Messiri",sans-serif}
+.ticket{display:grid;gap:14px}.ref{font:700 38px "El Messiri",sans-serif;color:var(--red)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}dt{color:var(--soft)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.months{display:grid;gap:14px}.months div{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:16px;align-items:center;font-weight:600}
+.months span{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;text-align:center;font-weight:400;font-size:14px;color:var(--soft)}.months i{height:34px;border-radius:5px;background:var(--tint)}.months .y{background:var(--c)}
+.care{background:var(--blue);color:#fff}.care .in,.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.care h2{grid-column:1/-1}.care h3{margin-bottom:8px}
+footer{background:#0d2a66;color:#fff;padding:30px max(5vw,16px)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+.off td:not(:last-child){text-decoration:line-through;opacity:.65}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:var(--tint);border-radius:16px;padding:22px;margin-bottom:24px}.nums b{display:block;font:700 clamp(24px,4vw,40px)/1.1 "El Messiri",sans-serif}
+[hidden]{display:none!important}
+@media(max-width:860px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.hero svg{height:400px}.desk{grid-template-columns:minmax(0,1fr)}header nav.row{display:none}.care .in,.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.months div{grid-template-columns:minmax(0,1fr);gap:5px}.offers{grid-template-columns:minmax(0,1fr)}.hero svg{height:320px}.panel{padding:14px}.cal{gap:3px}.cal button{min-height:52px}
+thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}td::before{content:attr(data-l);color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="#accueil">Dar Ezzhar</a>
+<nav class="row" style="gap:22px"><a href="#experiences" data-t="Experiences">Expériences</a><a href="#saisons" data-t="Seasons">Saisons</a><a href="#engagements" data-t="Traditions">Traditions</a><a href="#infos" data-t="Practical info">Infos pratiques</a></nav>
+<a href="#reserver" data-t="Book">Réserver</a>
+<div class="lang" role="group" aria-label="Langue / Language"><button id="fr" lang="fr" aria-label="Français">FR</button><button id="en" lang="en" aria-label="English">EN</button></div>
+</div></header>
+
+<main id="site">
+<section class="hero" id="accueil">
+<div><h1 data-t="A white house between the sea and the orange groves">Une maison blanche entre la mer et les orangers</h1>
+<p data-t="In El Maâmoura, near Nabeul, stay in a traditional house and learn the crafts of Cap Bon: pottery, harissa and orange blossom water.">À El Maâmoura, près de Nabeul, séjournez dans une maison traditionnelle et apprenez les gestes du Cap Bon : la poterie, la harissa et l’eau de fleur d’oranger.</p>
+<a class="btn" href="#reserver" data-t="See availability">Voir les disponibilités</a></div>
+<svg viewBox="0 0 800 680" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><pattern id="tile" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#fff"/><path d="M28 3Q34 22 53 28Q34 34 28 53Q22 34 3 28Q22 22 28 3Z" fill="#1746a2"/><circle cx="28" cy="28" r="7" fill="#f7c331"/><path d="M0 0H17Q15 15 0 17ZM56 0V17Q41 15 39 0ZM0 56V39Q15 41 17 56ZM56 56H39Q41 41 56 39Z" fill="#2f8f63"/><path d="M0 0H8Q7 7 0 8ZM56 0V8Q49 7 48 0ZM0 56V48Q7 49 8 56ZM56 56H48Q49 49 56 48Z" fill="#f7c331"/></pattern></defs>
+<rect width="800" height="680" fill="var(--sky)"/><circle cx="170" cy="170" r="58" fill="var(--sun)"/>
+<path d="M0 318Q120 282 260 312L330 330H0Z" fill="var(--shade)"/>
+<rect y="326" width="800" height="200" fill="var(--sea)"/><path d="M0 392Q200 376 400 396T800 388V520H0Z" fill="var(--sea2)"/>
+<path d="M118 414H234Q222 442 196 442H152Q128 440 118 414Z" fill="var(--btn)"/><path d="M118 414H234L231 422H121Z" fill="var(--white)"/><path d="M176 410V316Q232 352 232 404Z" fill="var(--white)"/><path d="M170 410V332Q138 372 134 404Z" fill="var(--shade)"/>
+<path d="M0 500Q200 440 420 490T800 480V680H0Z" fill="var(--sand)"/><path d="M0 604Q260 560 520 600T800 590V680H0Z" fill="var(--sand2)"/>
+<path d="M470 250Q476 176 548 176T626 250Z" fill="var(--white)"/><path d="M566 177Q626 186 626 250H590Q596 206 566 177Z" fill="var(--shade)"/><path d="M546 176V152" stroke="var(--door)" stroke-width="5"/>
+<path d="M390 250H700V580H390Z" fill="var(--white)"/><path d="M700 330H800V580H700Z" fill="var(--shade)"/><path d="M382 240H708V258H382Z" fill="var(--shade)"/>
+<rect x="390" y="272" width="310" height="28" fill="url(#tile)"/>
+<path d="M486 580V452Q486 396 540 396T594 452V580Z" fill="url(#tile)"/><path d="M500 580V456Q500 412 540 412T580 456V580Z" fill="var(--door)"/><path d="M540 412V580" stroke="var(--white)" stroke-width="2"/>
+<g fill="#f7c331"><circle cx="516" cy="470" r="3.5"/><circle cx="516" cy="500" r="3.5"/><circle cx="516" cy="530" r="3.5"/><circle cx="564" cy="470" r="3.5"/><circle cx="564" cy="500" r="3.5"/><circle cx="564" cy="530" r="3.5"/><circle cx="531" cy="502" r="5"/><circle cx="549" cy="502" r="5"/></g>
+<path d="M420 400V356Q420 336 441 336T462 356V400ZM620 400V356Q620 336 641 336T662 356V400Z" fill="var(--glow)"/><path d="M414 400H468V408H414ZM614 400H668V408H614Z" fill="var(--door)"/>
+<g stroke="var(--btn)" stroke-width="2"><path d="M612 330H672"/></g><path id="ch" d="M618 330q9 22-2 40q-9-20 2-40M632 330q9 24-2 44q-9-20 2-44M646 330q9 22-2 40q-9-20 2-40M660 330q9 24-2 44q-9-20 2-44" fill="var(--btn)"/>
+<path d="M420 584L414 536H466L460 584Z" fill="var(--clay)"/><path d="M446 536H466L460 584H446Z" fill="var(--clay2)"/><circle cx="440" cy="492" r="46" fill="var(--leaf)"/><g fill="#fff"><circle cx="418" cy="480" r="6"/><circle cx="446" cy="466" r="6"/><circle cx="462" cy="498" r="6"/><circle cx="432" cy="510" r="6"/></g><g fill="#f28c1e"><circle cx="436" cy="488" r="9"/><circle cx="460" cy="478" r="8"/><circle cx="416" cy="502" r="8"/></g>
+<path d="M642 586Q612 548 640 520V508H676V520Q704 548 674 586Z" fill="var(--clay)"/><path d="M664 508H676V520Q704 548 674 586H658Q684 548 664 520Z" fill="var(--clay2)"/>
+</svg></section>
+<svg class="tiles" aria-hidden="true"><rect width="100%" height="56" fill="url(#tile)"/></svg>
+<section class="band" id="experiences"><div class="in"><div class="head"><h2 data-t="Stay in the house, learn the crafts">Dormir à la maison, apprendre les gestes</h2></div><div class="offers" id="offers"></div></div></section>
+
+<section class="band book" id="reserver"><div class="in">
+<div class="head"><h2 data-t="Book your visit">Réservez votre visite</h2></div>
+<div class="pick" id="pick" role="group" aria-label="Expérience / Experience"></div>
+<div class="desk">
+<div class="panel"><div class="row"><button class="quiet" id="prev">←</button><h3 id="month" aria-live="polite"></h3><button class="quiet" id="next">→</button></div><div class="cal" id="cal"></div><p class="hint" id="calhint"></p></div>
+<div class="panel">
+<form id="form" novalidate>
+<h3 id="when"></h3>
+<div id="slotbox"><div class="slots" id="slots" role="group"></div></div>
+<div class="two"><div id="nightbox"><b data-t="Nights">Nuits</b><div class="step"><button type="button" id="n-" aria-label="−1">−</button><output id="nv"></output><button type="button" id="n+" aria-label="+1">+</button></div></div>
+<div><b data-t="Guests">Personnes</b><div class="step"><button type="button" id="g-" aria-label="−1">−</button><output id="gv"></output><button type="button" id="g+" aria-label="+1">+</button></div></div></div>
+<label for="name"><span data-t="Full name">Nom et prénom</span><input id="name" autocomplete="name"><span class="err" id="e-name"></span></label>
+<div class="two"><label for="email"><span data-t="Email">E-mail</span><input id="email" type="email" autocomplete="email"><span class="err" id="e-email"></span></label>
+<label for="phone"><span data-t="Phone (optional)">Téléphone (facultatif)</span><input id="phone" type="tel" autocomplete="tel"></label></div>
+<label for="note"><span data-t="Message (optional)">Message (facultatif)</span><textarea id="note" rows="2"></textarea></label>
+<div class="sum row"><div><span id="detail"></span><br><strong id="total"></strong></div><button class="btn" id="send" data-t="Confirm booking">Confirmer la réservation</button></div>
+<span class="err" id="e-form" role="alert"></span>
+</form>
+<div class="ticket" id="ticket" tabindex="-1" hidden></div>
+</div></div></div></section>
+
+<section class="band" id="saisons"><div class="in"><div class="head"><h2 data-t="Cap Bon through the year">Le Cap Bon au fil de l’année</h2><p data-t="Approximate periods, which shift with the weather.">Périodes indicatives, qui varient selon la météo.</p></div><div class="months" id="months"></div></div></section>
+<svg class="tiles" aria-hidden="true"><rect width="100%" height="56" fill="url(#tile)"/></svg>
+<section class="band care" id="engagements"><div class="in"><h2 data-t="Traditions that are still alive">Des traditions toujours vivantes</h2>
+<div><h3 data-t="Nabeul pottery">La poterie de Nabeul</h3><p data-t="Turned clay, glazed tiles, blues, yellows and greens: the craft that made the neighbouring city famous.">Argile tournée, carreaux émaillés, bleus, jaunes et verts : l’artisanat qui a fait la réputation de la ville voisine.</p></div>
+<div><h3 data-t="El Oula, the year’s pantry">El Oula, les provisions de l’année</h3><p data-t="Families prepare couscous, spices, harissa and preserves to last through the seasons.">Les familles préparent couscous, épices, harissa et conserves pour tenir au fil des saisons.</p></div>
+<div><h3 data-t="Ezzhar, orange blossom">Ezzhar, la fleur d’oranger</h3><p data-t="In spring, bitter orange flowers are picked by hand and distilled in an alembic.">Au printemps, les fleurs de bigaradier sont cueillies à la main puis distillées à l’alambic.</p></div></div></section>
+
+<section class="band" id="infos"><div class="in"><div class="head"><h2 data-t="Before you come">Avant de venir</h2></div><div class="info">
+<div><h3 data-t="Arrival and departure">Arrivée et départ</h3><p data-t="Check in from 2 pm and check out by 11 am.">Arrivée à partir de 14 h, départ avant 11 h.</p></div>
+<div><h3 data-t="Opening days">Jours d’ouverture</h3><p data-t="Workshops and rides run Tuesday to Sunday. Rooms are open every day.">Ateliers et balades du mardi au dimanche. Chambres ouvertes tous les jours.</p></div>
+<div><h3 data-t="What to bring">À prévoir</h3><p data-t="Clothes that can take some clay, a sun hat, and a swimsuit in summer.">Des vêtements qui ne craignent pas l’argile, un chapeau et un maillot en été.</p></div></div></div></section>
+</main>
+
+<main class="band" id="admin" hidden><div class="in"><div class="head"><h2 data-t="Manage bookings">Gestion des réservations</h2><p data-t="Demo of the manager’s side. Cancelling a booking frees its places in the calendar at once. References starting with DE-EX are samples.">Démonstration du côté gestionnaire. Annuler une réservation libère aussitôt les places dans le calendrier. Les références commençant par DE-EX sont des exemples.</p></div>
+<div class="nums" id="nums"></div>
+<label for="q" style="max-width:380px;margin-bottom:16px"><span data-t="Search by name or reference">Rechercher un nom ou une référence</span><input id="q" type="search"></label>
+<span class="err" id="e-admin" role="alert"></span>
+<table><thead id="th"></thead><tbody id="tb"></tbody></table></div></main>
+
+<footer><div class="in row"><p data-t="Demonstration site: Dar Ezzhar is a fictional house, with sample prices and availability. Bookings stay in your browser; no email or payment is sent.">Site de démonstration : Dar Ezzhar est une maison fictive, avec des tarifs et disponibilités d’exemple. Les réservations restent dans votre navigateur ; aucun e‑mail ni paiement n’est envoyé.</p><a href="#gestion" data-t="Manager view">Espace gestionnaire</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const O=[
+{id:'room',stay:1,cap:4,max:2,price:160,fr:['Chambre sur le patio','Une chambre fraîche pour deux, ouverte sur le patio et son oranger. Petit-déjeuner compris.'],en:['Patio room','A cool room for two that opens onto the patio and its orange tree. Breakfast included.']},
+{id:'suite',stay:1,cap:2,max:4,price:260,fr:['Suite de la terrasse','Deux pièces pour quatre et un toit-terrasse tourné vers la mer. Petit-déjeuner compris.'],en:['Terrace suite','Two rooms for four, with a roof terrace facing the sea. Breakfast included.']},
+{id:'clay',cap:10,price:50,slots:['10:00','15:00'],fr:['Atelier poterie','Deux heures au tour, puis le décor aux couleurs de Nabeul.'],en:['Pottery workshop','Two hours at the wheel, then painting in the colours of Nabeul.']},
+{id:'harissa',cap:12,price:60,slots:['10:30'],fr:['Harissa et table familiale','Piler les piments, l’ail et le carvi, puis partager le déjeuner.'],en:['Harissa and family lunch','Pound the chillies, garlic and caraway, then share lunch.']},
+{id:'zhar',cap:12,price:45,slots:['09:00','15:00'],months:[3,4],fr:['Distillation du zhar','Cueillir les fleurs de bigaradier et suivre l’alambic. En mars et avril.'],en:['Orange blossom distilling','Pick bitter orange flowers and tend the still. March and April only.']},
+{id:'ride',cap:8,price:35,slots:['08:30','16:00'],fr:['Vélo, plage et vergers','Deux heures faciles entre la longue plage et les jardins.'],en:['Beach and orchard ride','Two easy hours by bike between the long beach and the gardens.']}];
+const M=[[['Agrumes','Citrus fruit'],[11,12,1,2,3],'#f28c1e'],[['Fraises','Strawberries'],[2,3,4,5],'#d9364f'],[['Fleur d’oranger','Orange blossom'],[3,4],'#2f8f63'],[['Baignade','Sea bathing'],[6,7,8,9],'#2f9fc0'],[['Piments','Chillies'],[7,8,9,10],'#c4261d']];
+const land='<rect width="400" height="240" fill="var(--sky)"/><circle cx="86" cy="62" r="24" fill="var(--sun)"/><path d="M0 128H400V240H0Z" fill="var(--sea)"/><path d="M0 178Q140 150 400 172V240H0Z" fill="var(--sand)"/>',
+wall='<rect width="400" height="240" fill="var(--shade)"/><rect y="150" width="400" height="28" fill="url(#tile)"/><rect y="178" width="400" height="62" fill="var(--sand)"/>',
+orange=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0Q0-30-4-60H6Q2-30 8 0Z" fill="var(--clay2)"/><circle cy="-88" r="46" fill="var(--leaf)"/><g fill="${f}"><circle cx="-20" cy="-98" r="8"/><circle cx="14" cy="-112" r="8"/><circle cx="24" cy="-78" r="8"/><circle cx="-8" cy="-68" r="8"/></g></g>`;
+const P={
+room:'<rect width="400" height="240" fill="var(--sky)"/><path d="M0 200H400V240H0Z" fill="var(--sand)"/><path d="M60 200V110Q60 50 115 50T170 110V200Z" fill="url(#tile)"/><path d="M74 200V114Q74 66 115 66T156 114V200Z" fill="var(--door)"/><path d="M230 0H400V200H230Z" fill="var(--shade)"/><path d="M262 130V92Q262 66 290 66T318 92V130Z" fill="var(--glow)"/>'+orange(330,222,1.05,'#f28c1e'),
+suite:land+'<path d="M150 120H400V240H150Z" fill="var(--white)"/><path d="M144 110H400V124H144Z" fill="var(--shade)"/><path d="M262 110Q264 58 314 58T366 110Z" fill="var(--white)"/><path d="M330 60Q366 70 366 110H346Q350 80 330 60Z" fill="var(--shade)"/><path d="M186 206V168Q186 146 206 146T226 168V206ZM330 206V168Q330 146 350 146T370 168V206Z" fill="var(--glow)"/><path d="M254 240V178Q254 150 280 150T306 178V240Z" fill="var(--door)"/><path d="M172 110V66M128 74Q172 34 216 74Z" stroke="var(--clay2)" stroke-width="4" fill="var(--yellow)"/>',
+clay:wall+'<ellipse cx="200" cy="206" rx="92" ry="16" fill="var(--clay2)"/><path d="M168 202Q112 142 172 98V74H228V98Q288 142 232 202Z" fill="var(--clay)"/><path d="M210 74H228V98Q288 142 232 202H206Q262 142 210 98Z" fill="var(--clay2)"/><path d="M143 138H257V152H143Z" fill="var(--door)"/><ellipse cx="200" cy="74" rx="28" ry="7" fill="var(--clay2)"/><path d="M40 206L30 162H90L80 206Z" fill="var(--door)"/><path d="M322 206Q300 176 322 154H358Q380 176 358 206Z" fill="var(--yellow)"/>',
+harissa:wall+'<path d="M20 30H380" stroke="var(--clay2)" stroke-width="4"/>'+[...Array(12)].map((_,i)=>`<path d="M${42+i*29} 30q20 38-4 ${64+i%3*10}q-20-34 4-${64+i%3*10}" fill="var(--btn)"/>`).join('')+'<path d="M128 150H272Q264 212 226 216H174Q136 212 128 150Z" fill="var(--door)"/><ellipse cx="200" cy="150" rx="72" ry="15" fill="var(--btn)"/><path d="M222 148L276 96L286 106L238 154Z" fill="var(--sand2)"/>',
+zhar:wall+'<path d="M96 206Q74 136 128 122V104Q128 82 150 82T172 104V122Q226 136 204 206Z" fill="var(--clay)"/><path d="M160 84Q172 90 172 104V122Q226 136 204 206H176Q196 140 156 122Z" fill="var(--clay2)"/><path d="M166 92Q250 76 280 158" stroke="var(--clay2)" stroke-width="9" fill="none"/><path d="M262 208V172L274 160H290L302 172V208Z" fill="var(--white)"/><path d="M262 188H302V208H262Z" fill="var(--sky)"/>'+[[50,206],[330,204],[354,210],[232,212]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0-14Q5-5 14-4Q7 3 8 12Q0 7-8 12Q-7 3-14-4Q-5-5 0-14Z" fill="#fff"/><circle r="4" fill="#f7c331"/></g>`).join(''),
+ride:land+orange(338,214,1,'#f28c1e')+'<g fill="none" stroke="var(--ink)" stroke-width="5"><circle cx="128" cy="184" r="32"/><circle cx="232" cy="184" r="32"/></g><path d="M128 184L158 130H214L232 184M158 130L182 184H128M182 184L214 130L208 112H226M150 118H170M158 130L155 118" fill="none" stroke="var(--btn)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'};
+const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,day=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return key(d)},today=()=>key(new Date());
+const K='dar-ezzhar-demo-bookings';let B=null;
+try{B=JSON.parse(localStorage.getItem(K))}catch{}
+if(!Array.isArray(B))B=[['DE-EX001','room',4,'',2,3,'Exemple A'],['DE-EX002','clay',9,'10:00',4,1,'Exemple B'],['DE-EX003','suite',12,'',2,2,'Exemple C']].map(([ref,o,d,slot,guests,nights,name])=>{let date=add(today(),d);if(!slot==0&&day(date).getDay()==1)date=add(date,1);const f=O.find(x=>x.id==o);return{ref,o,date,slot,guests,nights,name,email:'',total:f.price*(f.stay?nights:guests)}});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(B))}catch{}};
+let S={lang:(navigator.language||'fr').startsWith('en')?'en':'fr',o:'room',date:'',slot:'',guests:2,nights:2,m:0,done:''};
+try{S.lang=localStorage.getItem('dar-ezzhar-demo-lang')||S.lang}catch{}
+const T=(f,e)=>S.lang=='fr'?f:e,off=()=>O.find(x=>x.id==S.o),loc=()=>T('fr-FR','en-GB'),fmt=(k,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>day(k).toLocaleDateString(loc(),o),money=n=>n.toLocaleString(loc())+T(' DT',' TND');
+const cap=s=>s[0].toUpperCase()+s.slice(1),pl=(n,a,b)=>n+' '+(n>1?b:a),ppl=n=>pl(n,T('personne','guest'),T('personnes','guests')),nts=n=>pl(n,T('nuit','night'),T('nuits','nights'));
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;h^=h>>>13;return(h*2654435761>>>0)/2**32};
+// Places left: capacity, minus simulated occupancy, minus this browser's active bookings.
+const left=(f,k,slot)=>{if(k<today()||(f.months&&!f.months.includes(+k.slice(5,7)))||(!f.stay&&day(k).getDay()==1))return 0;
+ if(!f.stay&&k==today()&&slot<=pad(new Date().getHours())+':'+pad(new Date().getMinutes()))return 0;
+ const used=B.filter(b=>!b.off&&b.o==f.id&&(f.stay?b.date<=k&&k<add(b.date,b.nights):b.date==k&&b.slot==slot)).reduce((a,b)=>a+(f.stay?1:b.guests),0);
+ return Math.max(0,f.cap-Math.floor(hash(f.id+k+slot)*(f.cap*1.12))-used)};
+const free=(f,k)=>f.stay?left(f,k,''):f.slots.reduce((a,s)=>a+left(f,k,s),0);
+const stayOk=(f,k,n)=>{for(let i=0;i<n;i++)if(!left(f,add(k,i),''))return false;return true};
+const fix=()=>{const f=off();if(S.date&&!free(f,S.date))S.date='';
+ if(!S.date)for(let i=7;i<370;i++){const k=add(today(),i);if(free(f,k)){S.date=k;const a=new Date(),d=day(k);S.m=(d.getFullYear()-a.getFullYear())*12+d.getMonth()-a.getMonth();break}}
+ if(f.stay)S.slot='';else if(!f.slots.includes(S.slot)||!left(f,S.date,S.slot))S.slot=f.slots.find(s=>left(f,S.date,s))||'';
+ S.guests=Math.max(1,Math.min(S.guests,gmax()))};
+const gmax=()=>{const f=off();return f.stay?f.max:Math.min(8,left(f,S.date,S.slot))};
+const total=()=>off().price*(off().stay?S.nights:S.guests);
+const statics=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent,e.dataset.t]);
+const words=()=>{document.documentElement.lang=S.lang;for(const[e,f,n]of statics)e.textContent=T(f,n);
+ for(const l of['fr','en'])$(l).setAttribute('aria-pressed',S.lang==l);
+ $('prev').setAttribute('aria-label',T('Mois précédent','Previous month'));$('next').setAttribute('aria-label',T('Mois suivant','Next month'));
+ $('months').innerHTML='<div><b></b><span>'+[...Array(12)].map((_,i)=>`<b>${new Date(2024,i,1).toLocaleDateString(loc(),{month:'narrow'})}</b>`).join('')+'</span></div>'+M.map(([n,a,c])=>`<div>${T(...n)}<span role="img" aria-label="${a.map(i=>new Date(2024,i-1,1).toLocaleDateString(loc(),{month:'long'})).join(', ')}">${[...Array(12)].map((_,i)=>`<i ${a.includes(i+1)?`class="y" style="--c:${c}"`:''}></i>`).join('')}</span></div>`).join('');
+ $('offers').innerHTML=O.map(f=>`<article><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P[f.id]}</svg><h3>${f[S.lang][0]}</h3><p>${f[S.lang][1]}</p><div class="row"><span class="price"><b>${money(f.price)}</b> ${f.stay?T('par nuit','per night'):T('par personne','per person')}</span><button class="quiet" data-o="${f.id}" aria-label="${T('Réserver','Book')} ${f[S.lang][0]}">${T('Réserver','Book')}</button></div></article>`).join('')};
+const draw=()=>{fix();const f=off(),now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+S.m,1),n=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ $('pick').innerHTML=O.map(x=>`<button data-o="${x.id}" aria-pressed="${x.id==S.o}">${x[S.lang][0]}</button>`).join('');
+ $('month').textContent=cap(first.toLocaleDateString(loc(),{month:'long',year:'numeric'}));$('prev').disabled=S.m<1;$('next').disabled=S.m>10;
+ let h=[...Array(7)].map((_,i)=>`<span>${new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'})}</span>`).join('')+'<i></i>'.repeat((first.getDay()+6)%7);
+ for(let i=1;i<=n;i++){const k=key(new Date(first.getFullYear(),first.getMonth(),i)),l=free(f,k);h+=`<button data-d="${k}" ${l?'':'disabled'} class="${k==S.date?'on':''}" aria-pressed="${k==S.date}" aria-label="${fmt(k)}, ${l} ${T('disponibles','available')}">${i}<small>${l||'–'}</small></button>`}
+ $('cal').innerHTML=h;$('calhint').textContent=f.stay?T('Sous chaque date : hébergements encore libres.','Below each date: units still free.'):T('Sous chaque date : places restantes, tous horaires confondus.','Below each date: places left across all times.')+(f.months?T(' Cet atelier a lieu en mars et avril.',' This workshop runs in March and April.'):'');
+ $('when').textContent=S.date?cap(fmt(S.date)):T('Choisissez une date','Choose a date');
+ $('slotbox').hidden=!!f.stay;$('nightbox').hidden=!f.stay;
+ $('slots').innerHTML=f.stay?'':f.slots.map(s=>{const l=left(f,S.date,s);return`<button type="button" data-s="${s}" aria-pressed="${s==S.slot}" ${l?'':'disabled'}>${s} · ${l?l+' '+T('pl.','left'):T('complet','full')}</button>`}).join('');
+ $('nv').textContent=S.nights;$('gv').textContent=S.guests;$('n-').disabled=S.nights<2;$('n+').disabled=S.nights>13;$('g-').disabled=S.guests<2;$('g+').disabled=S.guests>=gmax();
+ $('detail').textContent=f[S.lang][0]+', '+(f.stay?nts(S.nights):ppl(S.guests));$('total').textContent=money(total());
+ const ok=S.date&&(!f.stay||stayOk(f,S.date,S.nights));$('send').disabled=!ok;
+ $('e-form').textContent=ok?'':T('Une des nuits choisies est complète. Changez la date ou réduisez le séjour.','One of these nights is full. Change the date or shorten your stay.');
+ const b=B.find(x=>x.ref==S.done);$('form').hidden=!!b;$('ticket').hidden=!b;
+ if(b){const x=O.find(y=>y.id==b.o);$('ticket').innerHTML=`<h3>${T('Réservation enregistrée','Booking saved')}</h3><div class="ref">${esc(b.ref)}</div><dl><dt>${T('Nom','Name')}</dt><dd>${esc(b.name)}</dd><dt>${T('Expérience','Experience')}</dt><dd>${x[S.lang][0]}</dd><dt>${x.stay?T('Arrivée','Arrival'):'Date'}</dt><dd>${fmt(b.date)}${b.slot?', '+esc(b.slot):''}</dd>${x.stay?`<dt>${T('Départ','Departure')}</dt><dd>${fmt(add(b.date,b.nights))}</dd>`:''}<dt>${T('Personnes','Guests')}</dt><dd>${+b.guests}</dd><dt>Total</dt><dd>${money(b.total)}</dd></dl><p class="hint">${T('Démonstration : aucun e-mail n’est envoyé. La réservation apparaît dans l’espace gestionnaire.','Demo: no email is sent. The booking appears in the manager view.')}</p><div class="row"><button class="btn" id="again">${T('Nouvelle réservation','New booking')}</button><a href="#gestion">${T('Voir côté gestionnaire','See the manager view')}</a></div>`}
+ admin()};
+const admin=()=>{const H=[T('Référence','Reference'),T('Client','Guest'),T('Expérience','Experience'),'Date',T('Personnes','Guests'),'Total','Action'],A=B.filter(b=>!b.off),q=$('q').value.trim().toLowerCase();
+ $('nums').innerHTML=[[A.length,T('réservations actives','active bookings')],[A.reduce((a,b)=>a+b.guests,0),T('personnes attendues','guests expected')],[money(A.reduce((a,b)=>a+b.total,0)),T('montant réservé','booked value')]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+ $('th').innerHTML='<tr>'+H.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ const R=B.filter(b=>(b.ref+' '+b.name).toLowerCase().includes(q)).sort((a,b)=>a.date<b.date?-1:1);
+ $('tb').innerHTML=R.map(b=>{const x=O.find(y=>y.id==b.o),c=[esc(b.ref),`<span>${esc(b.name)}${b.email?'<br>'+esc(b.email):''}${b.phone?'<br>'+esc(b.phone):''}${b.note?'<br><i>'+esc(b.note)+'</i>':''}</span>`,x[S.lang][0],`<span>${fmt(b.date,{day:'numeric',month:'short',year:'numeric'})}${x.stay?', '+nts(b.nights):', '+esc(b.slot)}</span>`,+b.guests,money(b.total),`<button class="quiet" data-r="${esc(b.ref)}">${b.off?T('Rétablir','Restore'):T('Annuler','Cancel')}</button>`];return`<tr class="${b.off?'off':''}">${c.map((v,i)=>`<td data-l="${H[i]}">${v}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="7">${T('Aucune réservation trouvée.','No bookings found.')}</td></tr>`};
+const choose=o=>{S.o=o;S.date='';S.done='';draw()};
+const F=['name','email','phone','note'],check=()=>{const e={name:$('name').value.trim()?'':T('Indiquez votre nom.','Enter your name.'),email:/^\S+@\S+\.\S+$/.test($('email').value.trim())?'':T('Indiquez un e-mail valide.','Enter a valid email.')};for(const i in e){$('e-'+i).textContent=e[i];$(i).setAttribute('aria-invalid',!!e[i])}return Object.keys(e).find(i=>e[i])};
+const clear=()=>['name','email'].forEach(i=>{$('e-'+i).textContent='';$(i).removeAttribute('aria-invalid')});
+$('form').addEventListener('submit',e=>{e.preventDefault();const bad=check();if(bad)return $(bad).focus();const f=off();if(f.stay?!stayOk(f,S.date,S.nights):left(f,S.date,S.slot)<S.guests)return draw();
+ const b={ref:'DE-'+Math.random().toString(36).slice(2,7).toUpperCase(),o:S.o,date:S.date,slot:S.slot,guests:S.guests,nights:f.stay?S.nights:1,total:total()};for(const i of F){b[i]=$(i).value.trim();$(i).value=''}
+ B.push(b);save();S.done=b.ref;draw();$('ticket').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o){choose(d.o);if(b.closest('#offers'))$('reserver').scrollIntoView();else document.querySelector(`#pick [data-o="${d.o}"]`).focus()}
+ else if(d.d){S.date=d.d;S.done='';draw();document.querySelector(`[data-d="${d.d}"]`).focus()}
+ else if(d.s){S.slot=d.s;draw();document.querySelector(`[data-s="${d.s}"]`).focus()}
+ else if(d.r){const x=B.find(y=>y.ref==d.r),f=O.find(y=>y.id==x.o),ok=!x.off||(f.stay?stayOk(f,x.date,x.nights):left(f,x.date,x.slot)>=x.guests);$('e-admin').textContent=ok?'':T('Impossible de rétablir : les places ne sont plus libres.','Cannot restore: those places are no longer free.');if(ok){x.off=!x.off;save();draw()}}
+ else if(b.id=='again'){S.done='';S.date='';draw()}
+ else if(b.id=='prev'||b.id=='next'){S.m+=b.id=='next'?1:-1;draw()}
+ else if(/^[ng][+-]$/.test(b.id)){S[b.id[0]=='n'?'nights':'guests']+=b.id[1]=='+'?1:-1;draw()}
+ else if(b.id=='fr'||b.id=='en'){S.lang=b.id;try{localStorage.setItem('dar-ezzhar-demo-lang',b.id)}catch{}clear();$('e-admin').textContent='';words();draw()}});
+$('q').addEventListener('input',admin);
+const route=()=>{const a=location.hash=='#gestion',was=$('site').hidden;$('admin').hidden=!a;$('site').hidden=a;if(a)scrollTo(0,0);else if(was)document.querySelector(location.hash||'#accueil')?.scrollIntoView()};
+addEventListener('hashchange',route);
+const start=d=>{if(d&&d.S){S={...S,...d.S};for(const i of F)$(i).value=d.v?.[i]||''}words();draw();route()};
+const hot=window.claude?.hot;hot?.snapshot(()=>({S,v:Object.fromEntries(F.map(i=>[i,$(i).value]))}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
